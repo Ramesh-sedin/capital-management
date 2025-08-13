@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "../styles/fonts.scss";
+@import "../styles/mixins.scss";
+
+*, *::before, *::after {
+    box-sizing: inherit;
+  }
+html {
+	box-sizing: border-box;
+	-moz-osx-font-smoothing: grayscale; /*(For Firefox)*/
+	-webkit-font-smoothing: antialiased; /*(For Chrome and Safari)*/
+	text-rendering: optimizeLegibility;
+	font-family: "DM Sans", sans-serif !important;
+	overflow-x: hidden;
+	font-size: 100%;
+	line-height: 100%;
+}
+
+input,
+textarea,
+select {
+	font-family: "DM Sans", sans-serif !important;
+}
+p{
+    margin-bottom: 24px;
+}
+body {
+	margin: 0;
+	padding: 0;
+	font-family: "DM Sans", sans-serif !important;
+    background-color: #DEE5EB;
+}
+.body-wrapper{
+    background-color: #DEE5EB;
+}
+// .container{
+//     max-width: 1440px;
+//     margin: 0px auto;
+//     padding: 0px 60px;
+//     @include breakpoint-down(medium){
+//         padding: 0px 30px;
+//     }
+// }
+.container{
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-left: 6.5rem;
+    padding-right: 6.5rem;
+    @include breakpoint-down(medium){
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}

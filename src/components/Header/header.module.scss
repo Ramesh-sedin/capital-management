@@ -1,0 +1,75 @@
+
+@import '../../styles/variables.scss';
+@import "../../styles//mixins.scss";
+
+.header{
+	background-color: $primary-color;
+	padding: 20px 0px;
+	color: #fff;
+	.header-container{
+		position: relative;
+	}
+	.btn-banner{
+		background-color: $button-color;
+		color: #fff;
+		text-decoration: none;
+		padding: 24px 48px;
+		border-radius: 36px;
+		margin: 64px 0px;
+		display: inline-block;
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 18px;
+		@include breakpoint-down(medium){
+			padding: 18px 30px;
+			margin: 32px 0px;
+		}
+	}
+	img{
+		margin: 0;
+		padding: 20px 0px;
+	}
+	p{
+		margin: 0;
+		padding: 40px 0px;
+	}
+	h1{
+		@include xl;
+		padding-bottom: 100px;
+		@include breakpoint-down(medium){
+			margin-bottom: 0;
+			padding-bottom: 40px;
+		}
+	}
+}
+.imageContainer{
+	background: linear-gradient(180deg,#152868 20%,hsla(0,0%,100%,0) 0);
+	position: relative;
+	top: -2px;
+}
+.banner-image{
+	padding: 0;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	img{
+		padding: 0;
+	}
+	p{
+		@include lg;
+		position: absolute;
+		bottom: 10%;
+		left: 11%;
+		margin: 0px 62px;
+		width: 413px;
+		font-weight: 400;
+		color: #fff;
+		@include breakpoint-down(medium){
+			top: 25%;
+			margin-left: 0;
+			left: 0;
+			width: 100%;
+			padding: 0px 10px;
+		}
+	}
+}

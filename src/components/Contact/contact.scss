@@ -1,0 +1,25 @@
+@import "../../styles/mixins.scss";
+@import "../../styles/variables.scss";
+
+.contact-details{
+  @include flex(row, space-between, flex-start, 5rem);
+  @include breakpoint-down(medium){
+    @include flex(column, space-between, flex-start, 2rem);
+  }
+  .contact-content{
+    flex-basis: 50%;
+    h2{
+      @include xl-v2;
+      color: $primary-color;
+      @include font-weight(700);
+      padding-bottom: 2rem;
+    }
+    p{
+      @include highlight-content;
+      color: $primary-color;
+    }
+  }
+  .contact-form{
+    flex-basis: 50%;
+  }
+}

@@ -1,0 +1,54 @@
+
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.read-more-icon{
+	align-items: center;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    z-index: 1;
+	.icon_slide {
+		background-color: $brand-light;
+		border-radius: 100px 100px 100px 100px;
+		.wrapper {
+			overflow: hidden;
+			white-space: nowrap;
+			background-color: $brand-light;
+			border-radius: 100px 100px 100px 100px;
+			@include transition();
+			position: relative;
+			display: flex;
+			.content {
+				opacity: 0;
+				visibility: hidden;
+				max-width: 0;
+				display: flex;
+				align-items: center;
+				@include transition-v2();
+				position: relative;
+				align-items: center;
+				p {
+					color: $primary-color	;
+					display: block;
+					float: left;
+					font-size: 1.25rem;
+					font-weight: 500;
+					letter-spacing: -.013rem;
+					line-height: 1.375rem;
+					padding-left: 1rem;
+					margin: 0;
+					transition: all .2s ease-in-out !important;
+				}
+			}
+			.icon {
+				display: flex;
+				position: relative;
+				padding: 0.25rem;
+			}
+		}
+	}
+}
+

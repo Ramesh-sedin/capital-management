@@ -1,0 +1,275 @@
+$breakpoints-down: (
+	"x-small": "480px",
+	"small": "960px",
+	"medium": "1023px",
+	"large": "1399px",
+);
+$breakpoints-up: (
+	"large": "1440px",
+	"medium": "960px",
+);
+
+@mixin breakpoint-down($size) {
+	@media (max-width: map-get($breakpoints-down,$size )) {
+		@content;
+	}
+}
+@mixin breakpoint-up($size) {
+	@media (min-width: map-get($breakpoints-up,$size )) {
+		@content;
+	}
+}
+@mixin typo($size: $size, $line-heignt: $line-heignt, $letter-spacing: null) {
+	font-size: $size;
+	line-height: $line-heignt;
+	@if $letter-spacing != null {
+		letter-spacing: $letter-spacing;
+	}
+}
+@mixin xl {
+	@include typo(5.5rem, 6.125rem, null);
+	@include breakpoint-down(small) {
+		@include typo(2.5rem, 3rem, null);
+	}
+}
+@mixin xl-v2 {
+	@include typo(3.5rem, 3.75rem, null);
+	@include breakpoint-down(small) {
+		@include typo(2.5rem, 3rem, null);
+	}
+}
+@mixin lg {
+	@include typo(2rem, 2.25rem);
+    @include breakpoint-down(small) {
+		@include typo(1.25rem, 1.50rem, null);
+	}
+}
+@mixin content {
+	@include typo(2rem, 2.25rem, null);
+    @include breakpoint-down(small) {
+		@include typo(1.5rem, 1.75rem, null);
+	}
+}
+@mixin label {
+	@include typo(1.25rem, 1.5rem, null);
+    @include breakpoint-down(small) {
+		@include sm;
+	}
+}
+@mixin highlight-content {
+	@include typo(1.5rem, 2rem, null);
+    @include breakpoint-down(small) {
+		@include typo(1rem, 1.5rem, null);
+	}
+}
+@mixin label {
+	@include typo(1.25rem, 1.5rem, null);
+    @include breakpoint-down(small) {
+		@include sm;
+	}
+}
+@mixin base {
+	@include typo(1rem, 1.125rem, null);
+}
+@mixin sm {
+	@include typo(0.875rem, 1rem, 0.009rem);
+}
+@mixin xs {
+	@include typo(0.625rem, 0.75rem, 0.006rem);
+}
+
+@mixin list-style($value) {
+	list-style: $value;
+}
+@mixin text-decoration($value) {
+	text-decoration: $value;
+}
+@mixin font-weight($weight) {
+	font-weight: $weight;
+}
+@mixin border-radius(
+	$top-left: null,
+	$top-right: null,
+	$bottom-left: null,
+	$bottom-right: null,
+	$default: 24px
+) {
+	$top-left: if($top-left, $top-left, $default);
+	$top-right: if($top-right, $top-right, $default);
+	$bottom-left: if($bottom-left, $bottom-left, $default);
+	$bottom-right: if($bottom-right, $bottom-right, $default);
+
+	-webkit-border-radius: $top-left $top-right $bottom-right $bottom-left;
+	-moz-border-radius: $top-left $top-right $bottom-right $bottom-left;
+	-ms-border-radius: $top-left $top-right $bottom-right $bottom-left;
+	-o-border-radius: $top-left $top-right $bottom-right $bottom-left;
+	border-radius: $top-left $top-right $bottom-right $bottom-left;
+}
+
+@mixin transition(
+	$property: all,
+	$duration: 0.2s,
+	$timing-function: ease-in-out
+) {
+	transition: $property $duration $timing-function !important;
+}
+@mixin transition-v2(
+	$property: all,
+	$duration: 0.35s,
+	$timing-function: ease-in-out
+) {
+	transition: $property $duration $timing-function !important;
+}
+
+@mixin section-block-gap($desk-gap, $mob-gap) {
+	padding: $desk-gap;
+	@include breakpoint-down(small) {
+		padding: $mob-gap;
+	}
+}
+@mixin section-block-gap-v2($desk-gap, $mob-gap) {
+	padding: $desk-gap;
+	@include breakpoint-down(small) {
+		padding: $mob-gap;
+	}
+}
+@mixin section-gap($desk-gap, $mob-gap) {
+	padding-bottom: $desk-gap;
+	@include breakpoint-down(small) {
+		padding-bottom: $mob-gap;
+	}
+}
+@mixin section-gap-v2($desk-gap, $mob-gap) {
+	padding-bottom: $desk-gap;
+	@include breakpoint-down(small) {
+		padding-bottom: $mob-gap;
+	}
+}
+@mixin section-gap-v3($desk-gap, $mob-gap) {
+	padding-bottom: $desk-gap;
+	padding-top: $desk-gap;
+	@include breakpoint-down(small) {
+		padding-bottom: $mob-gap;
+		padding-top: $mob-gap;
+	}
+}
+
+/*************Flex Mixin ***********/
+/*****Parent Mixin********/
+@mixin flex(
+	$direction: row,
+	$justify: null,
+	$align: null,
+	$gap: null,
+	$flex-wrap: null
+) {
+	display: flex;
+	flex-direction: $direction;
+
+	@if $justify != null {
+		justify-content: $justify;
+	}
+
+	@if $align != null {
+		align-items: $align;
+	}
+	@if $gap != null {
+		gap: $gap;
+	}
+	@if $flex-wrap != null {
+		flex-wrap: $flex-wrap;
+	}
+}
+
+/*******Children Mixin***/
+
+@mixin flex-child(
+	$flex: null,
+	$order: null,
+	$align-self: null,
+	$flex-basis: null,
+	$flex-shrink: null
+) {
+	@if $flex != null {
+		flex: $flex;
+	}
+	@if $order != null {
+		order: $order;
+	}
+	@if $align-self != null {
+		align-self: $align-self;
+	}
+	@if $flex-basis != null {
+		flex-basis: $flex-basis;
+	}
+	@if $flex-shrink != null {
+		flex-shrink: $flex-shrink;
+	}
+}
+
+/***********Grid Mixin********/
+@mixin grid-layout(
+	$columns: auto,
+	$rows: auto,
+	$column-gap: null,
+	$row-gap: null
+) {
+	display: grid;
+
+	@if $columns != null {
+		grid-template-columns: $columns;
+	}
+
+	@if $rows != null {
+		grid-template-rows: $rows;
+	}
+
+	@if $column-gap != null {
+		column-gap: $column-gap;
+	}
+	@if $row-gap != null {
+		row-gap: $row-gap;
+	}
+}
+
+.section-block-gap {
+	@include section-block-gap(9rem 0rem, 4rem 0rem);
+}
+.section-block-gap-v2 {
+	@include section-block-gap(4rem 0rem, 2rem 0rem);
+}
+.section-gap {
+	@include section-gap(12.5rem, 10rem);
+}
+.section-gap-v2 {
+	@include section-gap(12.5rem, 6.5rem);
+}
+.section-gap-v3 {
+	@include section-gap(10rem, 6.5rem);
+}
+.section-gap-v4 {
+	@include section-gap(10rem, 5rem);
+}
+.section-gap-v5 {
+	@include section-gap(10rem, 10rem);
+}
+.section-gap-v6 {
+	@include section-gap(6.5rem, 6rem);
+}
+.section-gap-v7 {
+	@include section-gap(6rem, 6.5rem);
+}
+.section-gap-v8 {
+	@include section-gap(12.5rem, 6rem);
+}
+.section-gap-v9 {
+	@include section-gap-v3(6.5rem, 6rem);
+}
+.section-gap-10 {
+	padding-top: 6.5rem;
+	padding-bottom: 10rem;
+	@include breakpoint-down(small) {
+		padding-bottom: 6rem;
+		padding-top: 6rem;
+	}
+}

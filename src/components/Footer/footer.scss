@@ -1,0 +1,74 @@
+@import "../../styles/variables.scss";
+@import "../../styles/mixins.scss";
+
+.footer{
+	background-color: $primary-color;
+	color: #fff;
+	padding: 120px 0px;
+	p{
+		font-size: 20px;
+		line-height: 22px;
+		@include breakpoint-down(medium){
+			@include base;
+			margin-bottom: 1rem;
+		}
+	}
+	a{
+		color: #fff;
+		font-size: 20px;
+		@include breakpoint-down(medium){
+			@include base;
+			margin-bottom: 1rem;
+		}
+	}
+	.company-name{
+		font-weight: 900;
+	}
+	.social-icons{
+		@include flex(row, left, null, 1rem);
+		padding: 6rem 0rem;
+		@include breakpoint-down(medium){
+			padding: 2rem 0rem;
+		}
+		a{
+			margin: 0;
+			img{
+				margin: 0;
+			}
+		}
+		
+		@include breakpoint-down(medium){
+			margin: 1rem 0rem;
+		}
+	}
+	.footer-notes{
+		color: #fff;
+		@include flex(row, space-between, null, 1rem);
+		p{
+			font-size: 12px;
+			line-height: 22px;
+			margin: 0;
+		}
+		ul{
+		@include flex(row, space-between, null, 1rem);
+		@include breakpoint-down(medium){
+			@include flex(column, space-between, null, 1rem)
+		}
+		margin: 0;
+			li{
+				margin: 0;
+				a{
+					font-size: 14px;
+					line-height: 16px;
+					text-decoration: none;
+				}
+			}
+		}
+		@include breakpoint-down(medium){
+			@include flex(column-reverse, space-between, null, 1rem)
+		}
+	}
+	@include breakpoint-down(medium){
+		padding: 60px 0px;
+	}
+}

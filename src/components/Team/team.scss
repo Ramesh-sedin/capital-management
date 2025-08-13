@@ -1,0 +1,112 @@
+@import '../../styles/mixins.scss';
+@import '../../styles/variables.scss';
+
+.team-content{
+	position: relative;
+	.swiper-slide{
+		&:nth-child(odd){
+			img{
+				border-radius: 0px 32px 0px 32px;
+				@include breakpoint-down(medium){
+					border-radius: 0px 10px 0px 0px;
+				}
+			}
+		}
+		@include breakpoint-down(medium){
+			&:first-child{
+				display: none;
+			}
+		}
+	}
+	.member{
+		position: relative;
+		img{
+			border-radius: 32px 0px 0px 32px;
+			@include breakpoint-down(medium){
+				border-radius: 10px 0px 0px 0px;
+			}
+		}
+		.member-info{
+			background-color: #E9EEF2;
+			padding: 18px 20px;
+			border-radius: 10px 10px 0px 10px;
+			position: absolute;
+			bottom: 0;
+			width: calc(100% - 40px);
+			@include breakpoint-down(medium){
+				position: relative;
+				border-radius: 0px 0px 0px 10px;
+			}
+			h1{
+				font-size: 26px;
+				color: $primary-color;
+				padding-bottom: 16px;
+				@include breakpoint-down(medium){
+					font-size: 18px;
+				}
+			}
+			p{
+				color: $primary-color;
+				margin: 0;
+				font-size: 14px;
+			}
+		}
+		.icon_wrapper{
+			svg{
+				transform: rotate(0deg);
+				@include transition-v2();
+			}
+		}
+		&:hover{
+			cursor: pointer;
+			.icon_text{
+				visibility: visible !important;
+				opacity: 1 !important;
+				max-width: 9.375rem !important;
+			}
+			.icon_wrapper{
+				svg{
+					transform: rotate(-90deg);
+					@include transition-v2();
+				}
+			}
+		}
+	}
+	.meet-team-content{
+		padding-right: 1.5rem;
+		h1{
+			@include xl-v2;
+			color: $primary-color;
+			font-weight: 700;
+			padding-bottom: 40px;
+		}
+		p{
+			@include highlight-content;
+			color: $primary-color;
+			font-weight: 400;
+		}
+	}
+	.my-next-button-class, .my-prev-button-class{
+		align-items: center;
+    background-color: #152868;
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 20px;
+    height: 40px;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    z-index: 10;
+	}
+	.my-next-button-class{
+		right: 25px
+	}
+	.my-prev-button-class{
+		left: 25px;
+	}
+}

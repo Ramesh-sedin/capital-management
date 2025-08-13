@@ -1,0 +1,55 @@
+@import "../styles/mixins.scss";
+@import "../styles/variables.scss";
+
+.about-us{
+  color: $primary-color;
+  p{
+    @include label;
+    flex-basis: 30%;
+  }
+  @include flex(row, space-between, null, 1rem);
+  @include breakpoint-down(medium){
+    @include flex(column, space-between, null, 2rem);
+  }
+  .content{
+    color: $primary-color;
+    flex-basis: 69%;
+    p{
+      @include content;
+    }
+  }
+}
+.why-amicorp{
+  background-color: $primary-color;
+  color: #fff;
+  .amicorp-overview{
+    @include flex(row, space-between, null, 6rem);
+    padding: 120px 0px;
+    align-items: start;
+    @include breakpoint-down(medium){
+      @include flex(column, space-between, null, 1rem);
+      padding: 60px 0px;
+    }
+    h1{
+      @include xl-v2;
+      font-weight: bold;
+      margin-bottom: 2rem;
+    }
+    p{
+      @include highlight-content;
+    }
+    img{
+      border-radius: 2rem;
+      margin-top: 20px;
+    }
+    .content{
+      flex-basis: 31%;
+    }
+    .img{
+      flex-basis: 52%;
+    }
+  }
+}
+.get-touch{
+  border-top: 1px solid $primary-color;
+}
